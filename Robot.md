@@ -1,5 +1,8 @@
 # Robot
 #### * This class represents the Robots of the game.
+ *	One can control the Robots Manually and collect the fruits of the game
+ *	One can also run this game Automatically and watch how the game runs the robots
+ * 	and collect the fruits.
 #### * © authors: Zohar and Lidor.
 
 Each Robot has some self fields:
