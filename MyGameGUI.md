@@ -20,7 +20,7 @@ Each GUI has some self fields:
  *	boolean Auto - true if the game is auto false if the game is manual.
  *  boolean PaintRobots - true if the robots in a paint process false if not.
  *  boolean PaintFruits - true if the robots in a paint process false if not.
- *  boolean @@@@KMLExporting@@@@@ - true if we are exporting the KML atm false if not.
+ *  boolean isKMLWorking - true if we are exporting the KML atm false if not.
  *  Thread ourT - a thread to run and refresh the GUI all the time.
  *  Static int numOfSenerio - an int to hold the current game scenario.
  *  static String @@@@@@KML_file_name@@@@@ -  the KML saved file name.
@@ -57,81 +57,44 @@ The class has two kind of constructors:
 
 **public void MoveAutoGame (game_service game)** This method is responsible to move the Robots automatically on the game. Here we have to transform our DGraph to an Algo_Graph in order to use Graph_Algo shortestPath algorithm we simply check for each robot which fruit is the closest to him and sent him to that fruit location with the game.move and chooseNextEdge commands of the server.
 
+**private Fruit FindClosestFruit(Robot TempRobot)-** This method gets a robot and calculate the distance between that robot to each fruit after calculating it we simply return the fruit with the shortest distance in order to send a robot to him and get more points while we play Automatically.
+
+**public int AutoFindClosestDest(int src , Point3D p)-** This method gets an integer represents the source node ID and a point 3d  This method idea is to return the closest fruit's dest node to the given src after that we can send a robot to that location in order to get as many points as possible.
+
+**private void RobotInitAuto (game_service game)-** This Method called if you choose Create Auto game on the menu bar. The idea behind this method is to initialize the robots at the positions that we get from the server.
+
+**public int NodeCloseToFruit (Fruit f)-** This method gets a fruit and return an integer represents the closest Node key  to the fruit that was given.
+
+**private void CreateCustom() -** This function called upon clicking CreateCustom on the menu bar First we open a dialog box to ask the scenario number , We send the number to the server and initialize the graph with the server given values The difference between Create Auto and Custom is mostly that here we ask the player Where he wants to place the robots and place them as he desire.
+
+**private void RobotInit(game_service game)-** This method called when a player create a custom game, we simply gets the robots values from the server and then we ask the player where he wants to insert the robots.
+
+**private void FruitInit(game_service game)-** This method gets the current running game and simply checks the fruits locations and paint them on the GUI while adding them to our fruits list.
+
+**public static boolean isKMLWorking()-**This method check if we are already writing to a KML file.
 **int getMC()-** returns the MC number of the graph.
 
-**int getMC()-** returns the MC number of the graph.
+**public static void startKML(String file_name)-** Receives from the current running thread the order to create a new KML file.
 
-**int getMC()-** returns the MC number of the graph.
+**private double scale(double data, double r_min, double r_max,double t_min, double t_max)-** This method converts x and y coordinates to frames.
 
-**int getMC()-** returns the MC number of the graph.
+**public int FindClosestDest (int src , Point3D p)-** This method finds the closest dest node to a given source node and a point.
 
-**int getMC()-** returns the MC number of the graph.
+**public int FindClosestSrcToFruit (Point3D p)-** This method gets a fruit locations and return an integer represents the closest source node's  key to this fruit based on distance.
 
-**int getMC()-** returns the MC number of the graph.
+**public int FindClosestSrc (Point3D p)-** This method gets a locations and return an integer represents the closest source node's  key to this fruit based on distance. This method smiler to the above one but used for manual game and the point here is where the player prest with the mouse.
 
-**int getMC()-** returns the MC number of the graph.
+**public Robot FindClosestRobot (Point3D p)** This method gets a point and returns the closest robot to that point. It created to get the Robot when you prees on him with the mouse to use him.
 
-**int getMC()-** returns the MC number of the graph.
+**public Robot clickOnce(Robot currentRobot,Point3D p)-** This method called upon one clicked, her job is to return the robot you clicked on while you play the game manually.
 
-**int getMC()-** returns the MC number of the graph.
+**public void clickTwice(Robot currentRobot,Point3D p,int src)-** This method sets the robot you already picked his new destination.
 
-**int getMC()-** returns the MC number of the graph.
+**mouseEntered,mouseExited,mousePressed,mouseReleased-** Auto Generated methods from implementing MouseListener.
 
-**int getMC()-** returns the MC number of the graph.
+**public void actionPerformed(ActionEvent e)-** This method determine what you clicked on the menu bar and send you to the correct method after clicked.
 
-**int getMC()-** returns the MC number of the graph.
+**public void UpdateRobots(game_service game) -** This function purpose is to update the robots locations and paint all the time. It also saves them positions in order to export that later to the KML.
 
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
-
-**int getMC()-** returns the MC number of the graph.
+**public void run()-** The Thread running functions, responsible to decide if the game is auto or manual and keep refreshing the GUI.
 
