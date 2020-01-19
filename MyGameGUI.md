@@ -23,7 +23,7 @@ Each GUI has some self fields:
  *  boolean isKMLWorking - true if we are exporting the KML atm false if not.
  *  Thread ourT - a thread to run and refresh the GUI all the time.
  *  Static int numOfSenerio - an int to hold the current game scenario.
- *  static String @@@@@@KML_file_name@@@@@ -  the KML saved file name.
+ *  static String file_name_KML -  the KML saved file name.
  *  KML k - an object of type KML * See class for more info.
 
 The class has two kind of constructors:
@@ -74,7 +74,7 @@ The class has two kind of constructors:
 **public static boolean isKMLWorking()-**This method check if we are already writing to a KML file.
 **int getMC()-** returns the MC number of the graph.
 
-**public static void startKML(String file_name)-** Receives from the current running thread the order to create a new KML file.
+**public static void file_name_KML(String file_name)-** Receives from the current running thread the order to create a new KML file.
 
 **private double scale(double data, double r_min, double r_max,double t_min, double t_max)-** This method converts x and y coordinates to frames.
 
