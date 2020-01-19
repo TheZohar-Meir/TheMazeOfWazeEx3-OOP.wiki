@@ -26,33 +26,36 @@ Each GUI has some self fields:
  *  static String @@@@@@KML_file_name@@@@@ -  the KML saved file name.
  *  KML k - an object of type KML * See class for more info.
 
-The class has one kind of constructor:
+The class has two kind of constructors:
 
-**1. Default one -public DGraph() -** sets all values to zeros and null.
+**1. Default one -public MyGameGUI() -** sets all values to zeros and null.
+
+**2. Specific one - MyGameGUI(DGraph Dgraph)-** A constructor that builds the GUI with a given graph as input.
+
 
 #### Other functions:
 
-**node_data getNode(int key)-** return the node with the input key with the use of the HashMap withing O(1) running time complexity.
+**private void initGUI(DGraph DGraph)-** This method is the first method we run in order to set the data we need in order to display the GUI We also set the size of the window and creates the menu bar on this function. We create here a Thread in order to refresh the display of the GUI as long as the game runs.
 
-**edge_data getEdge(int src, int dest)-** return an Edge that has the inputs source and destination values inside the graph.
+**public void paint(Graphics g)-** This method sets the graphics of the GUI. After that we call to three other functions to paint the objects as well. On this method we also set the background of the GUI.
 
-**void addNode(node_data n)-** adds the Node n to the Graph , we first checks if its not exist in the graph already and if so we add it to the graph while we updating MC and NodeSize fields.
+**public Graphics paintRobot(Graphics g)-**This method gets as input this GUI Graphics , After that we check if our list of robots is empty. 
 
-**void connect(int src, int dest, double w)-** this method checks if the given source node is exist in  the graph and if so it creates a temp node that will represent dest inut and creating an edge between the two of them.
+**public Graphics paintFruit(Graphics g)-** Very slimier to the paint robots function, the different is that here we paint the Fruits.  We simply run on the fruitsList and paint each fruit on its right position and adding an image according to the fruit type.
 
-**Collection<node_data> getV()-** return a collection of Nodes that contains all nodes inside the graph we do so simply with the .values java's command on the hashmap.
+**public void paintGraph(Graphics g)-** This method initialize the GUI's graphics to display the graph given from the server.We run on the vertexes and edges and simply draw them with filloval.
 
-**Collection<edge_data> getE(int node_id)-** return a collection of the input node Edge's.
+**private edge_data findFruitEdge(Fruit f)-** This method created in order to find the edge that the fruit is placed on.this method based on distance:First we calculate the distance between a node to the fruit. Then we calculate the distance between this node's dest to the fruit.We summary the distances and if both of them together equal to the distance between the node to his dest then we know that the fruit is on this specific edge.
 
-**node_data removeNode(int key)-** removing the given Node fro the graph, also disconnect all his edges and the edges that he is them's destination , also update NodeSize.
+**private void clear()-** This method created in order to clean all of the data that was inserted before you start a new game.
 
-**edge_data removeEdge(int src, int dest)-** removing the edge between the two given nodes.
+**private double dist(Point3D p, Point3D p2)-** This method gets 2 points and returns the distance between of them.
 
-**int nodeSize()-** returns the number of Nodes in the graph.
+**public void graphUpdate()** 	 *  Our class must inherited functions because we implements other classes. This method simply update the graph by sending it to refresh.
 
-**int edgeSize()-** returns the number of edges in the graph.
+**private void CreateAuto()-**This method Called when you prees the CreateAuto on the GUi's menu bar. When it called she asks for a scenario number , sends the input to the Server and gets the values of the graph robots and fruits. After setting this data we call to three other methods to initialize the GUI robots and fruits.
 
-**int getMC()-** returns the MC number of the graph.
+**public void MoveAutoGame (game_service game)** This method is responsible to move the Robots automatically on the game. Here we have to transform our DGraph to an Algo_Graph in order to use Graph_Algo shortestPath algorithm we simply check for each robot which fruit is the closest to him and sent him to that fruit location with the game.move and chooseNextEdge commands of the server.
 
 **int getMC()-** returns the MC number of the graph.
 
