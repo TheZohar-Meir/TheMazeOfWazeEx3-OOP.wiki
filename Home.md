@@ -22,9 +22,11 @@ On this wiki we will explain every method that we crate for each object.
 
 
 
-## GUI and KML Classes:
+## GUI , KML Classes and DataBase:
 ### [1. myGameGUI](https://github.com/TheZohar-Meir/TheMazeOfWazeEx3-OOP/wiki/MyGameGUI)
 ### [2. KML](https://github.com/TheZohar-Meir/TheMazeOfWazeEx3-OOP/wiki/KML)
+### [3. DB_2Server](https://github.com/TheZohar-Meir/TheMazeOfWazeEx3-OOP/wiki/DB_2Server)
+
 
 ## Sources:
 
