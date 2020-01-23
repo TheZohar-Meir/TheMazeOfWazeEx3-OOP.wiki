@@ -20,5 +20,5 @@ The class has one kind of constructors:
 
 **boolean underMaxMoves(int moves,int level)-** -  This methods checks if you passes the level requirements.
 
-** boolean allUsers(int level)-** This Method checks if there is a case you need to pass,For example level 2 has no standarts to pass unlike 1 and 3.
+**boolean allUsers(int level)-** This Method checks if there is a case you need to pass,For example level 2 has no standarts to pass unlike 1 and 3.
 
